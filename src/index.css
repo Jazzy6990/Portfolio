@@ -54,11 +54,11 @@ body {
 ::-webkit-scrollbar-track { background: #000; }
 ::-webkit-scrollbar-thumb { background: var(--electric); border-radius: 0; }
 
-/* ============================================================
-   SCROLL REVEAL — Multiple directional variants
-   ============================================================ */
+/* 
+   SCROLL REVEAL
+ */
 
-/* Base: fade + rise */
+
 .reveal {
   opacity: 0;
   transform: translateY(40px);

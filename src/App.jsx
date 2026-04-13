@@ -13,8 +13,7 @@ import Contact           from './components/Contact';
 import Footer            from './components/Footer';
 
 /**
- * Global scroll reveal — handles ALL reveal-* classes with full stagger.
- * Runs once after mount, scans every element, groups siblings for cascade timing.
+ * Global scroll reveal — handles ALL reveal-* 
  */
 function useGlobalReveal() {
   useEffect(() => {
