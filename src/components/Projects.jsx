@@ -5,7 +5,7 @@ const projects = [
     stack: ['JavaScript', 'HTML5', 'CSS3'],
     emoji: '🎮',
     gradient: 'linear-gradient(135deg, rgba(123,47,255,0.25), rgba(0,200,255,0.1))',
-    href: 'https://github.com/vishalshobhit',
+    href: 'https://github.com/Jazzy6990/Simon',
     reveal: 'reveal-left',
   },
   {
@@ -14,7 +14,7 @@ const projects = [
     stack: ['React Native', 'Node.js', 'MongoDB'],
     emoji: '🗺️',
     gradient: 'linear-gradient(135deg, rgba(0,200,255,0.2), rgba(0,100,200,0.1))',
-    href: 'https://github.com/vishalshobhit',
+    href: 'https://github.com/Jazzy6990/CItyScout',
     reveal: 'reveal',
   },
   {
@@ -23,7 +23,7 @@ const projects = [
     stack: ['Python', 'TensorFlow', 'Flask'],
     emoji: '🤖',
     gradient: 'linear-gradient(135deg, rgba(255,100,50,0.14), rgba(123,47,255,0.2))',
-    href: 'https://github.com/vishalshobhit',
+    href: 'https://github.com/Jazzy6990/PitchPal',
     reveal: 'reveal-right',
   },
 ];

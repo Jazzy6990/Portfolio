@@ -8,8 +8,8 @@ const availability = [
 ];
 
 const languages = [
-  { name: 'English', sub: 'Professional Proficiency',      pct: 90 },
-  { name: 'Hindi',   sub: 'Professional Working Proficiency', pct: 90 },
+  { name: 'English', sub: 'Professional Proficiency',      pct: 100 },
+  { name: 'Hindi',   sub: 'Professional Working Proficiency', pct: 100 },
   { name: 'German',  sub: 'Basic Communication Skills',    pct: 30 },
 ];
 
@@ -87,7 +87,7 @@ export default function Contact() {
               </a>
               <a
                 className="btn-outline"
-                href="https://github.com/vishalshobhit"
+                href="https://github.com/Jazzy6990?tab=repositories"
                 target="_blank"
                 rel="noopener noreferrer"
               >

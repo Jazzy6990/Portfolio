@@ -1080,8 +1080,10 @@ body {
 .contact__right { display: flex; flex-direction: column; gap: 2px; }
 .contact__avail-item {
   padding: 16px 20px;
-  background: rgba(0, 200, 255, 0.04);
-  border: 1px solid var(--surface-border);
+  background: rgba(0, 4, 12, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(0, 200, 255, 0.08);
   display: flex;
   align-items: center;
   gap: 14px;
@@ -1098,7 +1100,14 @@ body {
   background: var(--electric-dim);
   color: var(--electric);
 }
-.lang-bar { margin-bottom: 26px; }
+.lang-bar {
+  margin-bottom: 26px;
+  background: rgba(0, 4, 12, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 18px 24px;
+  border: 1px solid rgba(0, 200, 255, 0.08);
+}
 .lang-bar__header { display: flex; justify-content: space-between; margin-bottom: 10px; }
 .lang-bar__name {
   font-family: var(--font-mono);
