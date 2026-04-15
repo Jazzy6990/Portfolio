@@ -1,11 +1,11 @@
 const projects = [
   {
-    name: 'Simon Game',
-    desc: 'Classic memory game built with vanilla JavaScript. Features responsive design, increasing difficulty levels, and local score tracking.',
-    stack: ['JavaScript', 'HTML5', 'CSS3'],
-    emoji: '🎮',
-    gradient: 'linear-gradient(135deg, rgba(123,47,255,0.25), rgba(0,200,255,0.1))',
-    href: 'https://github.com/Jazzy6990/Simon',
+    name: 'Library Manager',
+    desc: 'A robust desktop dashboard built in core Java. Features a live-search inventory, full borrow/return transaction logic, and a custom UI grid built on native Swing.',
+    stack: ['Java', 'Swing', 'AWT'],
+    emoji: '📚',
+    gradient: 'linear-gradient(135deg, rgba(72,61,139,0.3), rgba(0,200,255,0.15))',
+    href: 'https://github.com/Jazzy6990/Library-Manager--Java',
     reveal: 'reveal-left',
   },
   {

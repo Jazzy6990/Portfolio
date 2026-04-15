@@ -34,7 +34,7 @@ const skillGroups = [
 ];
 
 // Stagger classes for each bento card
-const revealVariants = ['reveal-left', 'reveal', 'reveal-right', 'reveal-scale'];
+const revealVariants = ['reveal-left', 'reveal', 'reveal', 'reveal'];
 
 function SkillCard({ group, idx }) {
   const fillRefs = useRef([]);

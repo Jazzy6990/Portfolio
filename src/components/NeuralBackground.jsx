@@ -75,7 +75,7 @@ export default function NeuralBackground() {
     <div
       style={{
         position: 'fixed',
-        inset: '-3%',       // extra bleed around all edges
+        inset: '-15%',
         zIndex: -1,
         overflow: 'hidden',
         willChange: 'transform',
