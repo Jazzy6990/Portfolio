@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 /**
  * NeuralBackground — Full 4-Part Architecture
@@ -13,6 +13,9 @@ export default function NeuralBackground() {
   const glowRef      = useRef(null);
   const rafRef       = useRef(null);
 
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 640);
+  const isMobileRef = useRef(window.innerWidth <= 640);
+
   // Track raw mouse coords
   const mouse = useRef({ x: window.innerWidth / 2, y: window.innerHeight / 2 });
   // Smoothed coords for the parallax (lerped)
@@ -23,14 +26,32 @@ export default function NeuralBackground() {
     const glow      = glowRef.current;
     if (!container || !glow) return;
 
+    /* ── Breakpoint Listener ── */
+    const handleResize = () => {
+      const mobile = window.innerWidth <= 640;
+      isMobileRef.current = mobile;
+      setIsMobile(mobile);
+    };
+
+    window.addEventListener('resize', handleResize);
+
     /* ── Part 3: Mouse tracker ── */
     const handleMouseMove = (e) => {
-      mouse.current.x = e.clientX;
-      mouse.current.y = e.clientY;
+      if (!isMobileRef.current) {
+        mouse.current.x = e.clientX;
+        mouse.current.y = e.clientY;
+      }
     };
 
     /* ── Animate loop: mask + parallax ── */
     const tick = () => {
+      if (isMobileRef.current) {
+        // Auto-wandering glow effect for mobile (Lissajous curve)
+        const time = Date.now() * 0.0008;
+        mouse.current.x = (Math.sin(time * 0.8) * 0.4 + 0.5) * window.innerWidth;
+        mouse.current.y = (Math.cos(time * 0.5) * 0.4 + 0.5) * window.innerHeight;
+      }
+
       const mx = mouse.current.x;
       const my = mouse.current.y;
 
@@ -66,6 +87,7 @@ export default function NeuralBackground() {
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('resize', handleResize);
       cancelAnimationFrame(rafRef.current);
     };
   }, []);
@@ -75,7 +97,7 @@ export default function NeuralBackground() {
     <div
       style={{
         position: 'fixed',
-        inset: '-15%',
+        inset: '-2%',
         zIndex: -1,
         overflow: 'hidden',
         willChange: 'transform',
@@ -98,10 +120,11 @@ export default function NeuralBackground() {
           style={{
             position: 'absolute',
             inset: 0,
-            backgroundImage: "url('/background_image1.jpg')",
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
+            backgroundImage: isMobile ? "url('/mobile_bg_1.jpg')" : "url('/background_image1.jpg')",
+            backgroundSize: isMobile ? '100% auto' : 'cover',
+            backgroundPosition: isMobile ? 'top center' : 'center',
             backgroundRepeat: 'no-repeat',
+            backgroundColor: isMobile ? '#000' : 'transparent',
           }}
         />
 
@@ -111,10 +134,11 @@ export default function NeuralBackground() {
           style={{
             position: 'absolute',
             inset: 0,
-            backgroundImage: "url('/background_image2.jpg')",
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
+            backgroundImage: isMobile ? "url('/mobile_bg_2.jpg')" : "url('/background_image2.jpg')",
+            backgroundSize: isMobile ? '100% auto' : 'cover',
+            backgroundPosition: isMobile ? 'top center' : 'center',
             backgroundRepeat: 'no-repeat',
+            backgroundColor: isMobile ? '#000' : 'transparent',
             /* Start with mask fully hidden until first mousemove */
             WebkitMaskImage:
               'radial-gradient(circle 280px at -999px -999px, black 0%, transparent 100%)',

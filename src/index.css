@@ -1315,7 +1315,7 @@ body {
   
   .hero { padding: 90px 16px 40px; min-height: 100svh; }
   .hero__corner { display: none; }
-  .hero__name-line { font-size: clamp(2.5rem, 10vw, 3.2rem); }
+  .hero__name-line { font-size: clamp(2.8rem, 12vw, 3.6rem); }
   .hero__eyebrow { 
     font-size: 7px; 
     padding: 6px 12px; 
