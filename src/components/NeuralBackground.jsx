@@ -35,22 +35,21 @@ export default function NeuralBackground() {
 
     window.addEventListener('resize', handleResize);
 
-    /* ── Part 3: Mouse tracker ── */
+    /* ── Part 3: Mouse & Touch tracker ── */
     const handleMouseMove = (e) => {
-      if (!isMobileRef.current) {
-        mouse.current.x = e.clientX;
-        mouse.current.y = e.clientY;
+      mouse.current.x = e.clientX;
+      mouse.current.y = e.clientY;
+    };
+
+    const handleTouchMove = (e) => {
+      if (e.touches && e.touches.length > 0) {
+        mouse.current.x = e.touches[0].clientX;
+        mouse.current.y = e.touches[0].clientY;
       }
     };
 
     /* ── Animate loop: mask + parallax ── */
     const tick = () => {
-      if (isMobileRef.current) {
-        // Auto-wandering glow effect for mobile (Lissajous curve)
-        const time = Date.now() * 0.0008;
-        mouse.current.x = (Math.sin(time * 0.8) * 0.4 + 0.5) * window.innerWidth;
-        mouse.current.y = (Math.cos(time * 0.5) * 0.4 + 0.5) * window.innerHeight;
-      }
 
       const mx = mouse.current.x;
       const my = mouse.current.y;
@@ -83,10 +82,12 @@ export default function NeuralBackground() {
     };
 
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    window.addEventListener('touchmove', handleTouchMove, { passive: true });
     rafRef.current = requestAnimationFrame(tick);
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('touchmove', handleTouchMove);
       window.removeEventListener('resize', handleResize);
       cancelAnimationFrame(rafRef.current);
     };
