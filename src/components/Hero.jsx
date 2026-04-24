@@ -25,7 +25,7 @@ export default function Hero() {
         </a>
         <a
           className="btn-outline"
-          href="https://github.com/vishalshobhit"
+          href="https://github.com/Jazzy6990"
           target="_blank"
           rel="noopener noreferrer"
         >

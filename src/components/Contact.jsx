@@ -87,7 +87,7 @@ export default function Contact() {
               </a>
               <a
                 className="btn-outline"
-                href="https://github.com/Jazzy6990?tab=repositories"
+                href="https://github.com/Jazzy6990"
                 target="_blank"
                 rel="noopener noreferrer"
               >

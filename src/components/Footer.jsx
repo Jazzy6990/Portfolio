@@ -13,7 +13,7 @@ export default function Footer() {
           <li><a href="#work">Work</a></li>
           <li>
             <a
-              href="https://github.com/vishalshobhit"
+              href="https://github.com/Jazzy6990"
               target="_blank"
               rel="noopener noreferrer"
             >
